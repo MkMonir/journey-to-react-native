@@ -1,42 +1,57 @@
 import { Tabs } from "expo-router";
-import { Home, Search, Bookmark, User } from "lucide-react-native";
+import { Bookmark, Home, Search, User } from "lucide-react-native";
 import React from "react";
 
 const _Layout = () => {
   return (
-    <Tabs>
+    <Tabs
+      screenOptions={{
+        headerShown: false,
+        tabBarShowLabel: false,
+        tabBarStyle: {
+          backgroundColor: "#151312", // secondary
+          borderTopWidth: 0,
+          height: 90,
+          paddingTop: 8, // top padding
+          paddingBottom: 8, // bottom padding
+        },
+        tabBarActiveTintColor: "#E50914", // darkAccent
+        tabBarInactiveTintColor: "#9CA4AB", // text
+      }}
+    >
       <Tabs.Screen
         name="index"
         options={{
-          title: "Home",
-          headerShown: false,
-          tabBarIcon: ({ color, size }) => <Home color={color} size={size} />,
-        }}
-      />
-      <Tabs.Screen
-        name="search"
-        options={{
-          title: "Search",
-          headerShown: false,
-          tabBarIcon: ({ color, size }) => <Search color={color} size={size} />,
-        }}
-      />
-      <Tabs.Screen
-        name="saved"
-        options={{
-          title: "Saved",
-          headerShown: false,
-          tabBarIcon: ({ color, size }) => (
-            <Bookmark color={color} size={size} />
+          tabBarIcon: ({ color, size, focused }) => (
+            <Home color={color} size={focused ? size + 2 : size} />
           ),
         }}
       />
+
+      <Tabs.Screen
+        name="search"
+        options={{
+          tabBarIcon: ({ color, size, focused }) => (
+            <Search color={color} size={focused ? size + 2 : size} />
+          ),
+        }}
+      />
+
+      <Tabs.Screen
+        name="saved"
+        options={{
+          tabBarIcon: ({ color, size, focused }) => (
+            <Bookmark color={color} size={focused ? size + 2 : size} />
+          ),
+        }}
+      />
+
       <Tabs.Screen
         name="profile"
         options={{
-          title: "Profile",
-          headerShown: false,
-          tabBarIcon: ({ color, size }) => <User color={color} size={size} />,
+          tabBarIcon: ({ color, size, focused }) => (
+            <User color={color} size={focused ? size + 2 : size} />
+          ),
         }}
       />
     </Tabs>
